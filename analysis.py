@@ -32,14 +32,14 @@ fig.tight_layout()
 fig.savefig("Month_pattern.png", dpi=150)
 plt.show()
 
-
+"""
 daily = df.groupby(["month", df["date"].dt.date])["Usage_kWh"].sum().reset_index()
 daily["running"] = daily["Usage_kWh"] > 1000
 
 print(daily.groupby("month")["running"].sum())
 print(daily[daily["running"]].groupby("month")["Usage_kWh"].mean().round(0))
 
-weekend = df.groupby(["hour", "Day_of_week"])["Usage_kWh"].sum().unstack().round(0)
+weekend = df.groupby(["hour", "Day_of_week"])["Usage_kWh"].mean().unstack().round(0)
 print(weekend)
 
 fig, ax = plt.subplots()
@@ -51,9 +51,9 @@ ax.legend()      # plot을 다 부른 뒤에
 ax.set_title("Average Steel Industry Energy Usage Weekday vs Weekend")
 ax.set_xlabel("Hour")
 ax.set_ylabel("Average usage (kWh per 15 min)")
-
+fig.savefig("Saturday_vs_Sunday.png", dpi = 150)
 plt.show()
-"""
+
 
 late = df[(df["WeekStatus"] == "Weekday") & df["hour"].between(21, 23)]
 print(late["Usage_kWh"].describe().round(1))
